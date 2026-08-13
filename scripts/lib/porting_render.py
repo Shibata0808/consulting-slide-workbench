@@ -74,27 +74,28 @@ def wrap_text(draw, text, fnt, maxw):
 
 def draw_geometry(d, geom, x, y, w, h, fill, line, lw):
     x2, y2 = x + w, y + h
+    mid = y + h / 2
+    cx = x + w / 2
     if geom in ("rect", "roundRect", "line"):
         d.rectangle([x, y, x2, y2], fill=fill, outline=line, width=max(1, lw) if line else 0)
     elif geom == "ellipse":
         d.ellipse([x, y, x2, y2], fill=fill, outline=line, width=max(1, lw) if line else 0)
     elif geom == "rightArrow":
-        tail = y + h * 0.28
-        botl = y + h * 0.72
-        mid = y + h / 2
-        ax = x + w * 0.62
-        pts = [(x, tail), (ax, tail), (ax, y), (x2, mid), (ax, y2), (ax, botl), (x, botl)]
+        # arrowhead depth scales with height, not width (clean at any aspect)
+        head = min(w * 0.5, h * 0.9)
+        ax = x2 - head
+        sh = h * 0.28  # shaft half-inset top/bottom
+        pts = [(x, y + sh), (ax, y + sh), (ax, y), (x2, mid), (ax, y2), (ax, y2 - sh), (x, y2 - sh)]
         d.polygon(pts, fill=fill, outline=line)
     elif geom == "downArrow":
-        lft = x + w * 0.28
-        rgt = x + w * 0.72
-        cx = x + w / 2
-        ay = y + h * 0.62
-        pts = [(lft, y), (lft, ay), (x, ay), (cx, y2), (x2, ay), (rgt, ay), (rgt, y)]
+        head = min(h * 0.5, w * 0.9)
+        ay = y2 - head
+        si = w * 0.28
+        pts = [(x + si, y), (x2 - si, y), (x2 - si, ay), (x2, ay), (cx, y2), (x, ay), (x + si, ay)]
         d.polygon(pts, fill=fill, outline=line)
-    elif geom == "homePlate":  # pentagon pointing right
-        notch = x + w * 0.72
-        mid = y + h / 2
+    elif geom == "homePlate":  # chevron banner: flat left, pointed right
+        depth = min(w * 0.45, h * 0.6)
+        notch = x2 - depth
         pts = [(x, y), (notch, y), (x2, mid), (notch, y2), (x, y2)]
         d.polygon(pts, fill=fill, outline=line)
     else:
@@ -125,7 +126,11 @@ def draw_connector(d, r, scale):
 
 def render_png(job):
     ss = job["slideSize"]
-    scale = job.get("scale", 1.0)
+    req_scale = job.get("scale", 1.0)
+    SS = 2  # supersample factor for antialiased edges (arrows/chevrons/connectors)
+    scale = req_scale * SS
+    out_w = int(ss["width"] * req_scale)
+    out_h = int(ss["height"] * req_scale)
     W = int(ss["width"] * scale)
     H = int(ss["height"] * scale)
     bg = hex2rgb(job.get("background"), (255, 255, 255)) or (255, 255, 255)
@@ -183,6 +188,8 @@ def render_png(job):
                 tx = x + il
             d.text((tx, ty), ln, font=fnt, fill=col)
             ty += lh
+    if SS != 1:
+        img = img.resize((out_w, out_h), Image.LANCZOS)
     Path(job["out"]).parent.mkdir(parents=True, exist_ok=True)
     img.save(job["out"])
 
