@@ -1,0 +1,1298 @@
+{
+  "schemaVersion": "consulting-slide-blueprint/v2",
+  "deck": {
+    "deckLabel": "PROPOSAL — Power BI利活用改善 ／ AI Ready化（討議用ドラフト・匿名化サンプル）",
+    "slides": [
+      {
+        "id": "framing",
+        "eyebrow": "DISCUSSION PAPER ／ 討議用ドラフト",
+        "pageMarker": "01",
+        "topicTitle": "「使いづらい」を原因層から診断し、AI Ready化へつなぐ",
+        "lead": "画面問題に限定せず、業務目的〜運用のどの層に原因があるかを診断してから改善する。",
+        "source": {
+          "label": "公開情報と現時点の相談に基づく仮説",
+          "note": "次回打ち合わせで確認・補正する前提"
+        },
+        "composition": {
+          "recipe": "process-flow-with-governance",
+          "layoutVariant": "swimlane",
+          "components": [
+            {
+              "id": "flow",
+              "kind": "process-flow",
+              "role": "primary",
+              "semanticLayer": "mechanism",
+              "data": {
+                "title": "改善は4ステップで進める",
+                "stages": [
+                  {
+                    "title": "症状",
+                    "detail": "「使いづらい」を可視化",
+                    "outputs": [
+                      "利用場面を特定",
+                      "不満を言語化"
+                    ]
+                  },
+                  {
+                    "title": "原因層を特定",
+                    "detail": "6層で切り分け診断",
+                    "outputs": [
+                      "主因の層を特定",
+                      "仮説を検証"
+                    ]
+                  },
+                  {
+                    "title": "重点改善",
+                    "detail": "主因へ集中的に対処",
+                    "outputs": [
+                      "Quick Win",
+                      "Semantic整備"
+                    ]
+                  },
+                  {
+                    "title": "横展開",
+                    "detail": "他レポートへ展開",
+                    "outputs": [
+                      "型を再利用",
+                      "AI Ready化"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gov",
+              "kind": "governance-loop",
+              "role": "secondary",
+              "semanticLayer": "governance",
+              "data": {
+                "title": "進め方の原則",
+                "stages": [
+                  {
+                    "title": "決め打ちしない",
+                    "detail": "第三者診断で主因を特定"
+                  },
+                  {
+                    "title": "既存基盤を尊重",
+                    "detail": "現行構成とパートナーを活かす"
+                  },
+                  {
+                    "title": "段階的に進める",
+                    "detail": "小さく始めて広げる"
+                  }
+                ],
+                "note": "既存パートナー・現行基盤を否定せず、利活用・業務設計・Semantic・AI Readyの観点で改善余地を整理する。"
+              }
+            },
+            {
+              "id": "decision",
+              "kind": "decision-summary",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "診断の見立て",
+                "items": [
+                  {
+                    "label": "利用者視点",
+                    "action": "誰の何の判断か",
+                    "rationale": "業務目的の明確化"
+                  },
+                  {
+                    "label": "業務設計",
+                    "action": "KPI・分析軸を定義",
+                    "rationale": "判断に必要な指標"
+                  },
+                  {
+                    "label": "データ／Semantic",
+                    "action": "意味定義を整備",
+                    "rationale": "AIが誤解しない土台",
+                    "accent": "red"
+                  }
+                ],
+                "conclusion": "「画面を直す」ではなく「意思決定ユースケースをAI Ready化する」アプローチを採る。"
+              }
+            }
+          ],
+          "integration": {
+            "mode": "phase-alignment",
+            "readingOrder": [
+              "process-flow",
+              "governance-loop",
+              "decision-summary"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "swimlane",
+            "governance-rail",
+            "stage-gates"
+          ],
+          "selected": "swimlane",
+          "rationale": "工程と統制・判断基準を横断で見せるためswimlaneを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 10,
+          "usedFacts": 10,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "current-state",
+        "eyebrow": "CURRENT STATE ／ 現行環境の仮説",
+        "pageMarker": "02",
+        "topicTitle": "現行はFabricで海外の会計・SCMを統合中と推定",
+        "lead": "各国ERP／Dynamics 365のデータをFabricで統合し、Power BIで経営・会計・SCMを可視化する構成と推定。",
+        "source": {
+          "label": "公開情報に基づく推定",
+          "note": "今回の対象BIが同基盤かは要確認"
+        },
+        "composition": {
+          "recipe": "layered-architecture-with-learning-loop",
+          "layoutVariant": "hub-and-spoke",
+          "components": [
+            {
+              "id": "value",
+              "kind": "value-band",
+              "role": "secondary",
+              "semanticLayer": "impact",
+              "data": {
+                "label": "統合で狙う価値",
+                "items": [
+                  {
+                    "title": "経営を一元可視化",
+                    "body": "海外グループの実績を1つの基盤へ"
+                  },
+                  {
+                    "title": "会計・SCMを接続",
+                    "body": "同じ定義で横断分析"
+                  },
+                  {
+                    "title": "AI活用の素地",
+                    "body": "整えた基盤をAI Readyへ"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "core",
+              "kind": "system-core",
+              "role": "primary",
+              "semanticLayer": "mechanism",
+              "data": {
+                "sectionTitle": "各国ERP → Fabric → Power BI",
+                "label": "データ基盤",
+                "inputTitle": "各国からの入力",
+                "inputs": [
+                  {
+                    "title": "各国ERP／D365",
+                    "detail": "会計・販売・在庫"
+                  },
+                  {
+                    "title": "会計データ",
+                    "detail": "予実・原価・費目"
+                  },
+                  {
+                    "title": "SCMデータ",
+                    "detail": "在庫・供給・需要"
+                  }
+                ],
+                "coreTitle": "Microsoft Fabric",
+                "coreSubtitle": "収集・変換・統合",
+                "coreBody": "各国データを共通定義へ統合し、再利用可能なデータとして整える",
+                "outputTitle": "Power BIで可視化",
+                "outputs": [
+                  "経営ダッシュボード",
+                  "管理会計レポート",
+                  "SCM分析"
+                ],
+                "outputFooter": "利用者が判断に使い、AI Ready化の起点にする"
+              }
+            },
+            {
+              "id": "foundation",
+              "kind": "foundation-band",
+              "role": "supporting",
+              "semanticLayer": "governance",
+              "data": {
+                "label": "実装基盤",
+                "items": [
+                  {
+                    "title": "権限管理",
+                    "body": "利用者・用途で制御"
+                  },
+                  {
+                    "title": "品質管理",
+                    "body": "鮮度・整合・網羅"
+                  },
+                  {
+                    "title": "監査ログ",
+                    "body": "更新・変更を追跡"
+                  },
+                  {
+                    "title": "共通API",
+                    "body": "既存業務と接続"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "learning",
+              "kind": "learning-loop",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "label": "確認ループ",
+                "stages": [
+                  {
+                    "title": "仮説",
+                    "date": "Step 1",
+                    "detail": "公開情報から推定"
+                  },
+                  {
+                    "title": "確認",
+                    "date": "Step 2",
+                    "detail": "対象・粒度・範囲を確認"
+                  },
+                  {
+                    "title": "補正",
+                    "date": "Step 3",
+                    "detail": "現行に合わせて更新"
+                  }
+                ]
+              }
+            }
+          ],
+          "integration": {
+            "mode": "layer-flow",
+            "readingOrder": [
+              "value-band",
+              "system-core",
+              "foundation-band",
+              "learning-loop"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "hub-and-spoke",
+            "layered",
+            "left-to-right"
+          ],
+          "selected": "hub-and-spoke",
+          "rationale": "入力→中核→出力の統合を中心に据えるためhub-and-spokeを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 12,
+          "usedFacts": 12,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "six-layers",
+        "eyebrow": "DIAGNOSIS ／ 6層分解",
+        "pageMarker": "03",
+        "topicTitle": "使いづらさを6つの層に分解して主因を特定する",
+        "lead": "UIだけでなく、業務目的・KPI・Semantic・性能・UX・運用の6層で切り分けて診断する。",
+        "source": {
+          "label": "診断フレーム",
+          "note": "主因の層を特定してから重点改善する"
+        },
+        "composition": {
+          "recipe": "evidence-band-with-operating-levers",
+          "layoutVariant": "stacked",
+          "components": [
+            {
+              "id": "metrics",
+              "kind": "metric-band",
+              "role": "primary",
+              "semanticLayer": "state",
+              "data": {
+                "title": "診断の起点",
+                "metrics": [
+                  {
+                    "label": "診断の層",
+                    "value": "6層",
+                    "note": "業務目的〜運用定着"
+                  },
+                  {
+                    "label": "主因",
+                    "value": "層を特定",
+                    "note": "UXだけとは限らない"
+                  },
+                  {
+                    "label": "改善",
+                    "value": "重点化",
+                    "note": "主因へ集中し横展開",
+                    "accent": "red"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "levers",
+              "kind": "policy-levers",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "6層で切り分けて診断する",
+                "items": [
+                  {
+                    "title": "① 業務目的",
+                    "objective": "何を判断するためのBIか",
+                    "actions": [
+                      "利用者と判断を定義"
+                    ]
+                  },
+                  {
+                    "title": "② KPI",
+                    "objective": "指標と定義が揃うか",
+                    "actions": [
+                      "指標の一意化"
+                    ]
+                  },
+                  {
+                    "title": "③ Semantic Model",
+                    "objective": "データの意味・関係が正しいか",
+                    "actions": [
+                      "意味定義を整備"
+                    ]
+                  },
+                  {
+                    "title": "④ 性能",
+                    "objective": "応答速度・データ量に耐えるか",
+                    "actions": [
+                      "ボトルネック解消"
+                    ]
+                  },
+                  {
+                    "title": "⑤ UX",
+                    "objective": "画面・操作が判断を助けるか",
+                    "actions": [
+                      "「使いづらい」が現れる層"
+                    ],
+                    "semanticRole": "focus"
+                  },
+                  {
+                    "title": "⑥ 運用",
+                    "objective": "定着・更新・権限が回るか",
+                    "actions": [
+                      "運用設計を整備"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gov",
+              "kind": "governance-loop",
+              "role": "secondary",
+              "semanticLayer": "governance",
+              "data": {
+                "title": "診断の進め方",
+                "stages": [
+                  {
+                    "title": "インタビュー",
+                    "detail": "業務・KPIを聞く"
+                  },
+                  {
+                    "title": "操作観察・ログ",
+                    "detail": "画面と利用を観る"
+                  },
+                  {
+                    "title": "モデル確認",
+                    "detail": "データ・Semanticを確認"
+                  }
+                ],
+                "note": "各層の兆候を突き合わせ、主因の層を特定してから重点改善に入る。"
+              }
+            }
+          ],
+          "integration": {
+            "mode": "shared-markers",
+            "readingOrder": [
+              "metric-band",
+              "policy-levers",
+              "governance-loop"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "stacked",
+            "convergent",
+            "left-to-right"
+          ],
+          "selected": "stacked",
+          "rationale": "起点指標の下に6層を並べて診断観点を一覧するためstackedを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 12,
+          "usedFacts": 12,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "maturity",
+        "eyebrow": "MATURITY ／ 成熟度",
+        "pageMarker": "04",
+        "topicTitle": "まずは原因分析まで正しく答えられる状態へ",
+        "lead": "検索→検知→原因分析→予測→推奨→実行支援。初期は原因分析までを到達目標にする。",
+        "source": {
+          "label": "成熟度モデル",
+          "note": "推奨・自動実行は次段階"
+        },
+        "composition": {
+          "recipe": "roadmap-with-execution-lanes",
+          "layoutVariant": "vertical-spine",
+          "components": [
+            {
+              "id": "milestones",
+              "kind": "milestone-roadmap",
+              "role": "primary",
+              "semanticLayer": "target",
+              "data": {
+                "title": "3段階で成熟度を上げる",
+                "milestones": [
+                  {
+                    "label": "初期｜到達目標",
+                    "title": "Ask → Detect → Explain",
+                    "detail": "検索・検知・原因分析。「未達法人はどこか」「未達要因は何か」「影響額はいくらか」に正しく答えられる状態を作る。"
+                  },
+                  {
+                    "label": "次段階",
+                    "title": "Predict",
+                    "detail": "予測。Semantic整備とデータ品質、Golden Questionsが整ってから着手する。"
+                  },
+                  {
+                    "label": "発展",
+                    "title": "Recommend → Act",
+                    "detail": "推奨・実行支援。人の判断を支える形で段階的に広げる。自動実行は最後に検討する。"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "lanes",
+              "kind": "execution-lanes",
+              "role": "secondary",
+              "semanticLayer": "governance",
+              "data": {
+                "title": "到達レベルと前提",
+                "rows": [
+                  {
+                    "label": "答える問い",
+                    "steps": [
+                      "どこが未達か",
+                      "なぜ未達か",
+                      "影響額はいくらか"
+                    ]
+                  },
+                  {
+                    "label": "前提",
+                    "content": "Semantic整備  ｜  データ品質  ｜  Golden Questions"
+                  },
+                  {
+                    "label": "広げ方",
+                    "content": "原因分析で実証  →  予測  →  推奨・実行支援"
+                  }
+                ]
+              }
+            }
+          ],
+          "integration": {
+            "mode": "phase-alignment",
+            "readingOrder": [
+              "milestone-roadmap",
+              "execution-lanes"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "vertical-spine",
+            "stacked",
+            "matrix"
+          ],
+          "selected": "vertical-spine",
+          "rationale": "成熟の段階を縦の背骨で示すためvertical-spineを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 10,
+          "usedFacts": 10,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "variance-usecase",
+        "eyebrow": "USE CASE ／ 管理会計",
+        "pageMarker": "05",
+        "topicTitle": "最有望は管理会計の予実差異分析",
+        "lead": "予実差異を法人・商品・費目に分解し、未達要因を特定する。正解が存在し検証しやすい。",
+        "source": {
+          "label": "ユースケース仮説",
+          "note": "数値は例示（実データではない）"
+        },
+        "composition": {
+          "recipe": "evidence-bridge-with-drivers",
+          "layoutVariant": "stacked",
+          "components": [
+            {
+              "id": "bridge",
+              "kind": "waterfall",
+              "role": "primary",
+              "semanticLayer": "evidence",
+              "data": {
+                "title": "予実差異の要因分解（例示・単位=指数）",
+                "ticks": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "steps": [
+                  {
+                    "id": "budget",
+                    "label": "予算",
+                    "value": 5.0,
+                    "type": "total"
+                  },
+                  {
+                    "id": "region",
+                    "label": "法人差異",
+                    "value": -0.4,
+                    "type": "delta",
+                    "emphasis": true
+                  },
+                  {
+                    "id": "product",
+                    "label": "商品差異",
+                    "value": -0.2,
+                    "type": "delta"
+                  },
+                  {
+                    "id": "cost",
+                    "label": "費目差異",
+                    "value": 0.1,
+                    "type": "delta"
+                  },
+                  {
+                    "id": "actual",
+                    "label": "実績",
+                    "value": 4.5,
+                    "type": "total"
+                  }
+                ],
+                "markers": [
+                  {
+                    "stepIndex": 1,
+                    "value": "1",
+                    "y": 400,
+                    "accent": "red"
+                  },
+                  {
+                    "stepIndex": 2,
+                    "value": "2",
+                    "y": 440
+                  },
+                  {
+                    "stepIndex": 3,
+                    "value": "3",
+                    "y": 470
+                  }
+                ]
+              }
+            },
+            {
+              "id": "drivers",
+              "kind": "driver-explanation",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "未達要因の3つの論点",
+                "items": [
+                  {
+                    "title": "法人別に分解",
+                    "marker": "1",
+                    "accent": "red",
+                    "facts": [
+                      "地域・法人別に売上/粗利を比較",
+                      "未達法人を特定"
+                    ],
+                    "interpretation": "どこで差が出たかを最初に押さえる"
+                  },
+                  {
+                    "title": "商品・ブランド別",
+                    "marker": "2",
+                    "facts": [
+                      "主力商品の数量・単価を確認",
+                      "構成変化を把握"
+                    ],
+                    "interpretation": "何が差を生んだかを分解する"
+                  },
+                  {
+                    "title": "費目別に確認",
+                    "marker": "3",
+                    "facts": [
+                      "販管費・原価の増減を確認",
+                      "一時要因を除外"
+                    ],
+                    "interpretation": "なぜ差が出たかを費目で説明する"
+                  }
+                ]
+              }
+            }
+          ],
+          "integration": {
+            "mode": "shared-axis",
+            "readingOrder": [
+              "waterfall",
+              "driver-explanation"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "stacked",
+            "convergent",
+            "left-to-right"
+          ],
+          "selected": "stacked",
+          "rationale": "差異ブリッジの下に論点を対応させるためstackedを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 11,
+          "usedFacts": 11,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "selection",
+        "eyebrow": "SELECTION ／ ユースケース選定",
+        "pageMarker": "06",
+        "topicTitle": "価値が高く検証できるユースケースから着手する",
+        "lead": "Business Value・Data Readiness・検証可能性で評価し、最初のLighthouseを選ぶ。",
+        "source": {
+          "label": "選定基準（抜粋）",
+          "note": "管理会計の予実差異分析を初手候補とする"
+        },
+        "composition": {
+          "recipe": "comparison-matrix-with-decision",
+          "layoutVariant": "decision-rail",
+          "components": [
+            {
+              "id": "matrix",
+              "kind": "comparison-matrix",
+              "role": "primary",
+              "semanticLayer": "state",
+              "data": {
+                "title": "候補ユースケースの評価",
+                "axisLabel": "評価観点",
+                "columns": [
+                  {
+                    "title": "予実差異分析",
+                    "verdict": "初手◎",
+                    "rows": [
+                      {
+                        "headline": "高",
+                        "detail": "未達要因を経営が求める"
+                      },
+                      {
+                        "headline": "高",
+                        "detail": "実績・予算が揃う"
+                      },
+                      {
+                        "headline": "高",
+                        "detail": "差異は事実で検証可"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "海外法人異常検知",
+                    "verdict": "次○",
+                    "rows": [
+                      {
+                        "headline": "中",
+                        "detail": "早期把握に価値"
+                      },
+                      {
+                        "headline": "中",
+                        "detail": "法人マスター整備が前提"
+                      },
+                      {
+                        "headline": "中",
+                        "detail": "閾値の妥当性を要検証"
+                      }
+                    ]
+                  },
+                  {
+                    "title": "商品別収益性",
+                    "verdict": "その後",
+                    "rows": [
+                      {
+                        "headline": "高",
+                        "detail": "収益改善に直結"
+                      },
+                      {
+                        "headline": "中",
+                        "detail": "商品軸の整備が必要"
+                      },
+                      {
+                        "headline": "中",
+                        "detail": "配賦前提の合意が要る"
+                      }
+                    ]
+                  }
+                ],
+                "rowLabels": [
+                  "Business Value",
+                  "Data Readiness",
+                  "検証可能性"
+                ],
+                "footer": "初手は3観点がそろう予実差異分析。次に異常検知・商品収益性へ広げる。"
+              }
+            },
+            {
+              "id": "decision",
+              "kind": "decision-summary",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "着手順の結論",
+                "items": [
+                  {
+                    "label": "初手",
+                    "action": "予実差異分析",
+                    "rationale": "価値・データ・検証がそろう"
+                  },
+                  {
+                    "label": "次",
+                    "action": "海外法人異常検知",
+                    "rationale": "早期把握の価値",
+                    "accent": "red"
+                  },
+                  {
+                    "label": "その後",
+                    "action": "商品別収益性",
+                    "rationale": "収益改善に展開"
+                  }
+                ],
+                "conclusion": "正誤を人が検証できるユースケースを最初のLighthouseに選び、AI Ready化を実証する。"
+              }
+            }
+          ],
+          "integration": {
+            "mode": "shared-markers",
+            "readingOrder": [
+              "comparison-matrix",
+              "decision-summary"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "decision-rail",
+            "criteria-bands",
+            "option-scorecards"
+          ],
+          "selected": "decision-rail",
+          "rationale": "評価マトリクスと結論を左右で対応させるためdecision-railを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 12,
+          "usedFacts": 12,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "ai-ready",
+        "eyebrow": "AI READY ／ 定義",
+        "pageMarker": "07",
+        "topicTitle": "AIが意味・KPI・権限を理解した状態をつくる",
+        "lead": "Copilotを入れるだけではAI Readyではない。AIが誤解しない土台が要る。",
+        "source": {
+          "label": "AI Readyの定義",
+          "note": "再現性高く経営の問いに答えられる状態"
+        },
+        "composition": {
+          "recipe": "evidence-band-with-operating-levers",
+          "layoutVariant": "convergent",
+          "components": [
+            {
+              "id": "metrics",
+              "kind": "metric-band",
+              "role": "primary",
+              "semanticLayer": "state",
+              "data": {
+                "title": "AI Readyの状態",
+                "metrics": [
+                  {
+                    "label": "意味",
+                    "value": "Semantic",
+                    "note": "AIが誤解しない"
+                  },
+                  {
+                    "label": "指標",
+                    "value": "KPI",
+                    "note": "一意な定義"
+                  },
+                  {
+                    "label": "検証",
+                    "value": "Golden Q",
+                    "note": "回答品質を担保"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "levers",
+              "kind": "policy-levers",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "AI Readyに必要な5要素",
+                "items": [
+                  {
+                    "title": "Semantic Model",
+                    "objective": "AIが誤解しない意味定義",
+                    "actions": [
+                      "関係・意味を整備"
+                    ]
+                  },
+                  {
+                    "title": "KPI定義",
+                    "objective": "指標の一意な定義",
+                    "actions": [
+                      "定義を統一"
+                    ]
+                  },
+                  {
+                    "title": "データ品質",
+                    "objective": "鮮度・整合・網羅",
+                    "actions": [
+                      "品質を担保"
+                    ]
+                  },
+                  {
+                    "title": "権限制御",
+                    "objective": "利用者・用途で制御",
+                    "actions": [
+                      "アクセスを設計"
+                    ]
+                  },
+                  {
+                    "title": "Golden Questions",
+                    "objective": "回答品質の検証セット",
+                    "actions": [
+                      "正誤を検証"
+                    ],
+                    "semanticRole": "focus"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gov",
+              "kind": "governance-loop",
+              "role": "secondary",
+              "semanticLayer": "governance",
+              "data": {
+                "title": "品質を担保する運用",
+                "stages": [
+                  {
+                    "title": "権限制御",
+                    "detail": "利用者・用途で制御"
+                  },
+                  {
+                    "title": "品質監視",
+                    "detail": "鮮度・整合を監視"
+                  },
+                  {
+                    "title": "回答検証",
+                    "detail": "Golden Questionsで検証"
+                  }
+                ],
+                "note": "Copilot／Agentの回答は、Golden Questionsで再現性と正誤を継続的に検証する。"
+              }
+            }
+          ],
+          "integration": {
+            "mode": "phase-alignment",
+            "readingOrder": [
+              "metric-band",
+              "policy-levers",
+              "governance-loop"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "convergent",
+            "stacked",
+            "left-to-right"
+          ],
+          "selected": "convergent",
+          "rationale": "状態指標へ5要素を収れんさせるためconvergentを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 10,
+          "usedFacts": 10,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "patterns",
+        "eyebrow": "PATTERNS ／ 実装",
+        "pageMarker": "08",
+        "topicTitle": "Semantic強化から段階的に基盤を広げる",
+        "lead": "最初から大規模再構築は行わない。Semantic Model強化から入り、必要に応じて4段階で拡張する。",
+        "source": {
+          "label": "実装パターン",
+          "note": "小さく始めて必要な範囲だけ広げる"
+        },
+        "composition": {
+          "recipe": "capability-map-with-economics",
+          "layoutVariant": "left-to-right",
+          "components": [
+            {
+              "id": "capabilities",
+              "kind": "capability-tree",
+              "role": "primary",
+              "semanticLayer": "mechanism",
+              "data": {
+                "title": "4段階で段階的に拡張",
+                "coreTitle": "Semantic起点",
+                "coreBody": "小さく始めて必要な範囲だけ広げる",
+                "branches": [
+                  {
+                    "title": "Pattern 1",
+                    "value": "Power BI Semantic強化",
+                    "customer": "既存レポート",
+                    "moat": "AIが誤解しない土台"
+                  },
+                  {
+                    "title": "Pattern 2・3",
+                    "value": "Data Product ＋ Fabric Agent",
+                    "customer": "分析利用者",
+                    "moat": "再利用データで問い合わせ"
+                  },
+                  {
+                    "title": "Pattern 4",
+                    "value": "全社 Semantic／Ontology",
+                    "customer": "全社",
+                    "moat": "横断で活用"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "economics",
+              "kind": "economics-band",
+              "role": "secondary",
+              "semanticLayer": "impact",
+              "data": {
+                "title": "拡張の考え方",
+                "items": [
+                  {
+                    "label": "起点",
+                    "value": "Semantic強化",
+                    "role": "最小",
+                    "action": "既存を活かす"
+                  },
+                  {
+                    "label": "投資",
+                    "value": "必要範囲のみ",
+                    "role": "段階",
+                    "action": "再構築しない"
+                  },
+                  {
+                    "label": "到達",
+                    "value": "全社活用",
+                    "role": "将来",
+                    "action": "横断Ontology"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "decision",
+              "kind": "decision-summary",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "拡張の判断",
+                "items": [
+                  {
+                    "label": "起点",
+                    "action": "Semantic Model強化",
+                    "rationale": "既存を活かし小さく開始"
+                  },
+                  {
+                    "label": "拡張",
+                    "action": "Data Product / Agent",
+                    "rationale": "価値が出た範囲だけ広げる"
+                  },
+                  {
+                    "label": "将来",
+                    "action": "全社Ontology",
+                    "rationale": "横断活用は最後に検討",
+                    "accent": "red"
+                  }
+                ],
+                "conclusion": "最初から大規模再構築はしない。効果を確認しながら必要な範囲だけ拡張する。"
+              }
+            }
+          ],
+          "integration": {
+            "mode": "layer-flow",
+            "readingOrder": [
+              "capability-tree",
+              "economics-band",
+              "decision-summary"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "left-to-right",
+            "layered",
+            "hub-and-spoke"
+          ],
+          "selected": "left-to-right",
+          "rationale": "Pattern1→4の拡張を左から右へ示すためleft-to-rightを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 11,
+          "usedFacts": 11,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "roadmap",
+        "eyebrow": "ROADMAP ／ 12週間の進め方",
+        "pageMarker": "09",
+        "topicTitle": "12週間・管理会計1本から小さく始める",
+        "lead": "管理会計1ユースケース・重点レポート1〜2本に絞り、診断→設計→実装→評価を12週間で回す。",
+        "source": {
+          "label": "初期スコープ案",
+          "note": "成果を確認した上で横展開する"
+        },
+        "composition": {
+          "recipe": "roadmap-with-execution-lanes",
+          "layoutVariant": "stacked",
+          "components": [
+            {
+              "id": "milestones",
+              "kind": "milestone-roadmap",
+              "role": "primary",
+              "semanticLayer": "target",
+              "data": {
+                "title": "3フェーズで診断から評価まで",
+                "milestones": [
+                  {
+                    "label": "W1-3｜診断",
+                    "title": "現状を8観点で診断",
+                    "detail": "業務・KPI・データ・Semantic・UX・性能・運用・AI Readyを横断で確認し、課題ヒートマップと重点改善を提示する。"
+                  },
+                  {
+                    "label": "W4-9｜設計・実装",
+                    "title": "予実差異分析をAI Ready化",
+                    "detail": "ユースケースを1つ選定し、Golden Questionsを設計、Semantic Modelを改善してPoCを実装する。正誤を人が検証できる状態を作る。"
+                  },
+                  {
+                    "label": "W10-12｜評価",
+                    "title": "Copilot／Agentを業務評価",
+                    "detail": "業務での有効性を評価し、横展開の判断材料を整える。海外法人管理・商品収益性・SCMへの拡張余地を見極める。"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "lanes",
+              "kind": "execution-lanes",
+              "role": "secondary",
+              "semanticLayer": "governance",
+              "data": {
+                "title": "実行レーンと判定ゲート",
+                "rows": [
+                  {
+                    "label": "管理会計UC",
+                    "steps": [
+                      "予実差異を選定",
+                      "Semanticを改善",
+                      "PoCで検証"
+                    ]
+                  },
+                  {
+                    "label": "データ整備",
+                    "content": "KPI定義の一意化  ｜  データ品質（鮮度・整合）  ｜  権限制御を整備"
+                  },
+                  {
+                    "label": "判定ゲート",
+                    "content": "Golden Questions合格  ｜  業務評価で有効  ｜  横展開の可否を判断"
+                  }
+                ]
+              }
+            }
+          ],
+          "integration": {
+            "mode": "phase-alignment",
+            "readingOrder": [
+              "milestone-roadmap",
+              "execution-lanes"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "stacked",
+            "matrix",
+            "vertical-spine"
+          ],
+          "selected": "stacked",
+          "rationale": "フェーズの時間軸と実行レーンを上下で対応させるためstackedを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 11,
+          "usedFacts": 11,
+          "omittedFacts": []
+        }
+      },
+      {
+        "id": "next-steps",
+        "eyebrow": "NEXT STEP ／ 次回確認",
+        "pageMarker": "10",
+        "topicTitle": "課題の一次情報と診断スコープを固める",
+        "lead": "見積提示ではなく、課題の一次情報と診断スコープを固める場とする。",
+        "source": {
+          "label": "次回打ち合わせ",
+          "note": "実利用者・業務責任者・システム責任者が揃うと具体化できる"
+        },
+        "composition": {
+          "recipe": "process-flow-with-governance",
+          "layoutVariant": "stage-gates",
+          "components": [
+            {
+              "id": "flow",
+              "kind": "process-flow",
+              "role": "primary",
+              "semanticLayer": "mechanism",
+              "data": {
+                "title": "次回打ち合わせ後の流れ",
+                "stages": [
+                  {
+                    "title": "確認事項",
+                    "detail": "一次情報を確認",
+                    "outputs": [
+                      "対象・利用者",
+                      "業務目的"
+                    ]
+                  },
+                  {
+                    "title": "診断合意",
+                    "detail": "スコープを合意",
+                    "outputs": [
+                      "範囲を確定",
+                      "進め方を合意"
+                    ]
+                  },
+                  {
+                    "title": "資料共有",
+                    "detail": "現行資料を共有",
+                    "outputs": [
+                      "構成・不満を把握"
+                    ]
+                  },
+                  {
+                    "title": "Phase 1 開始",
+                    "detail": "初期診断に着手",
+                    "outputs": [
+                      "ヒートマップ",
+                      "重点改善"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gov",
+              "kind": "governance-loop",
+              "role": "secondary",
+              "semanticLayer": "governance",
+              "data": {
+                "title": "次回確認したい7項目",
+                "stages": [
+                  {
+                    "title": "対象・利用者",
+                    "detail": "対象Power BIと実利用者"
+                  },
+                  {
+                    "title": "業務目的・不満",
+                    "detail": "業務目的と具体的な不満"
+                  },
+                  {
+                    "title": "現行構成・分担",
+                    "detail": "現行構成と既存SIパートナーとの役割分担"
+                  }
+                ],
+                "note": "加えて、初期診断の進め方（インタビュー・操作観察・利用ログ・データモデル確認）を合意する。"
+              }
+            },
+            {
+              "id": "decision",
+              "kind": "decision-summary",
+              "role": "secondary",
+              "semanticLayer": "response",
+              "data": {
+                "title": "この場のゴール",
+                "items": [
+                  {
+                    "label": "目的",
+                    "action": "一次情報と診断スコープ",
+                    "rationale": "見積提示ではない"
+                  },
+                  {
+                    "label": "参加者",
+                    "action": "実利用者・業務・システム",
+                    "rationale": "三者が揃うと具体化"
+                  },
+                  {
+                    "label": "成果",
+                    "action": "Phase 1の合意",
+                    "rationale": "初期診断へ着手",
+                    "accent": "red"
+                  }
+                ],
+                "conclusion": "課題の一次情報と診断スコープを固め、Power BI改善とAI Ready化の方向性を具体化する。"
+              }
+            }
+          ],
+          "integration": {
+            "mode": "phase-alignment",
+            "readingOrder": [
+              "process-flow",
+              "governance-loop",
+              "decision-summary"
+            ]
+          }
+        },
+        "layoutDecision": {
+          "candidates": [
+            "stage-gates",
+            "swimlane",
+            "governance-rail"
+          ],
+          "selected": "stage-gates",
+          "rationale": "次回以降の段階ゲートを示すためstage-gatesを選択。"
+        },
+        "contentCoverage": {
+          "sourceFacts": 12,
+          "usedFacts": 12,
+          "omittedFacts": []
+        }
+      }
+    ]
+  }
+}

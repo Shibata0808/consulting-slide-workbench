@@ -30,15 +30,34 @@ function runBackend(job) {
   }
 }
 
+function glyphAdvance(codePoint, size) {
+  // East-Asian full-width glyphs advance ~1.0em; Latin/ASCII ~0.5em.
+  const wide = (codePoint >= 0x1100 && codePoint <= 0x115F)
+    || (codePoint >= 0x2E80 && codePoint <= 0xA4CF)
+    || (codePoint >= 0xAC00 && codePoint <= 0xD7A3)
+    || (codePoint >= 0xF900 && codePoint <= 0xFAFF)
+    || (codePoint >= 0xFE30 && codePoint <= 0xFE4F)
+    || (codePoint >= 0xFF00 && codePoint <= 0xFF60)
+    || (codePoint >= 0xFFE0 && codePoint <= 0xFFE6)
+    || (codePoint >= 0x3000 && codePoint <= 0x30FF);
+  return size * (wide ? 1.0 : 0.5);
+}
+
+function lineWidth(text, size) {
+  let w = 0;
+  for (const ch of String(text)) w += glyphAdvance(ch.codePointAt(0), size);
+  return w;
+}
+
 function estimateLineCount(text, style, width) {
+  if (!(width > 0)) return 1; // zero/negative-width boxes render nothing
   const lines = Array.isArray(text) ? text.slice() : String(text).split(/\r?\n/u);
   const insets = (style && style.insets) || {};
   const avail = Math.max(1, width - (insets.left || 0) - (insets.right || 0));
   const size = (style && style.fontSize) || 16;
   let total = 0;
   for (const ln of lines) {
-    const est = String(ln).length * size * 0.62; // mixed JP/latin avg glyph advance
-    total += Math.max(1, Math.ceil(est / avail));
+    total += Math.max(1, Math.ceil(lineWidth(ln, size) / avail));
   }
   return Math.max(1, total);
 }
